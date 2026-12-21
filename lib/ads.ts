@@ -7,7 +7,23 @@
 //
 // Finché uno spazio non ha né un ID né uno sponsor, sul sito non appare nulla.
 
+import { TRANSLATED_LOCALES } from "@/lib/i18n";
+
 export const ADSENSE_CLIENT = "ca-pub-9189189739994241";
+
+// Pagine tradotte automaticamente (/it, /pl, /fr, /de, /es, /uk): annunci AdSense
+// spenti durante la revisione del sito. Dopo l'approvazione, per riattivarli: true.
+export const ADS_ON_TRANSLATIONS = false;
+
+export function adsEnabledFor(lang: string) {
+  return lang === "en" || ADS_ON_TRANSLATIONS;
+}
+
+// Lingua di una pagina dal suo percorso: /it/visit-malta → "it"
+export function langFromPath(path: string) {
+  const first = path.split("/")[1] ?? "";
+  return (TRANSLATED_LOCALES as readonly string[]).includes(first) ? first : "en";
+}
 
 export type AdPlacement =
   | "home" // Home page, tra "Popular Guides" e "Latest Malta Updates"

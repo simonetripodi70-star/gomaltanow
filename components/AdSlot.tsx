@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   ADSENSE_CLIENT,
   AD_SLOTS,
   SPONSORS,
+  adsEnabledFor,
+  langFromPath,
   type AdPlacement,
 } from "@/lib/ads";
 
@@ -38,7 +41,9 @@ export default function AdSlot({
 }: AdSlotProps) {
   const adRef = useRef<HTMLModElement>(null);
   const sponsor = SPONSORS[placement];
-  const slot = AD_SLOTS[placement];
+  // Niente AdSense sulle pagine tradotte finché ADS_ON_TRANSLATIONS è false
+  const adsense = adsEnabledFor(langFromPath(usePathname() ?? "/"));
+  const slot = adsense ? AD_SLOTS[placement] : "";
   const [allowed, setAllowed] = useState(!minWidth);
 
   useEffect(() => {
