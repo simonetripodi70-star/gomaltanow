@@ -5,11 +5,12 @@ import { createClient } from "@supabase/supabase-js";
 import AdSlot from "@/components/AdSlot";
 import SideRail from "@/components/SideRail";
 import { CONTACT_EMAIL } from "@/lib/site";
+import HubStory from "@/components/HubStory";
+import { HUB_STORIES } from "@/lib/hub-stories";
 
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
-    languages: {"en": "/", "it": "/it", "pl": "/pl", "fr": "/fr", "de": "/de", "es": "/es", "uk": "/uk", "x-default": "/"},
   },
 };
 
@@ -649,6 +650,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <HubStory story={HUB_STORIES.home} tone="cream" />
 
       {/* Final CTA */}
       <section className="bg-[#C7442D] py-16 text-white md:py-20">

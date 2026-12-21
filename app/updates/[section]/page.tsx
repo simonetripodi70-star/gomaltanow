@@ -148,12 +148,11 @@ export async function generateMetadata({
 }: SectionPageProps) {
   const { section } = await params;
   const information = sectionInformation[section];
-  const articles = await getPublishedArticles(section).catch(() => []);
 
   return {
     alternates: alternatesFor(`/updates/${section}`),
-    // Le sezioni senza articoli non vengono indicizzate da Google (pagine vuote)
-    robots: articles.length === 0 ? { index: false, follow: true } : undefined,
+    // Pagine elenco: Google indicizza gli articoli, non le liste
+    robots: { index: false, follow: true },
     title: information
       ? `${information.title} | GoMaltaNow`
       : "Malta Updates | GoMaltaNow",

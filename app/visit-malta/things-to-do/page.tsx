@@ -4,6 +4,8 @@ import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 import AdSlot from "@/components/AdSlot";
 import SideRail from "@/components/SideRail";
+import HubStory from "@/components/HubStory";
+import { HUB_STORIES } from "@/lib/hub-stories";
 
 export const metadata: Metadata = {
   title: "Things to Do in Malta: Sights, Beaches and Trips | GoMaltaNow",
@@ -11,7 +13,6 @@ export const metadata: Metadata = {
     "Historic cities, beaches, islands, food, boat trips and experiences to help you plan a memorable stay in Malta.",
   alternates: {
     canonical: "/visit-malta/things-to-do",
-    languages: {"en": "/visit-malta/things-to-do", "it": "/it/visit-malta/things-to-do", "pl": "/pl/visit-malta/things-to-do", "fr": "/fr/visit-malta/things-to-do", "de": "/de/visit-malta/things-to-do", "es": "/es/visit-malta/things-to-do", "uk": "/uk/visit-malta/things-to-do", "x-default": "/visit-malta/things-to-do"},
   },
 };
 
@@ -393,6 +394,8 @@ export default async function ThingsToDoPage() {
           </div>
         </div>
       </section>
+
+      <HubStory story={HUB_STORIES.thingsToDo} tone="white" />
 
       {activityArticles.length > 0 && (
         <section

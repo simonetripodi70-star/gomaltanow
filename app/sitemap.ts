@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { getAllPlaceLinks, placeHref } from "@/lib/places";
-import { TRANSLATED_LOCALES, localePath } from "@/lib/i18n";
+import { isThinArticle } from "@/lib/content-quality";
 
 // Mappa del sito per Google: /sitemap.xml
-// Le pagine fisse sono elencate qui; articoli e sezioni "Updates" arrivano da Supabase.
+// Le pagine fisse sono elencate qui; articoli e luoghi arrivano da Supabase.
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +33,7 @@ const STATIC_PAGES = [
   "/move-to-malta/non-eu-citizen/residence",
   "/move-to-malta/non-eu-citizen/healthcare",
   "/move-to-malta/non-eu-citizen/banking-payments",
+  "/about",
   "/privacy",
 ];
 
@@ -41,6 +42,8 @@ type ArticleRow = {
   section_slug: string | null;
   published_at: string | null;
   last_checked: string | null;
+  introduction: string | null;
+  sections: unknown;
 };
 
 async function getPublishedArticles(): Promise<ArticleRow[]> {
@@ -54,7 +57,7 @@ async function getPublishedArticles(): Promise<ArticleRow[]> {
     });
     const { data, error } = await supabase
       .from("articles")
-      .select("slug,section_slug,published_at,last_checked")
+      .select("slug,section_slug,published_at,last_checked,introduction,sections")
       .eq("status", "published")
       .returns<ArticleRow[]>();
     if (error) return [];
@@ -75,23 +78,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  // Solo le sezioni "Updates" che hanno almeno un articolo
-  const sections = [
-    ...new Set(
-      articles
-        .map((a) => a.section_slug)
-        .filter((s): s is string => Boolean(s)),
-    ),
-  ];
-  for (const section of sections) {
-    pages.push({
-      url: `${BASE}/updates/${section}`,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    });
-  }
-
   for (const article of articles) {
+    // Gli articoli troppo brevi hanno noindex: fuori dalla sitemap
+    if (isThinArticle(article)) continue;
     const date = article.last_checked || article.published_at;
     pages.push({
       url: `${BASE}/articles/${article.slug}`,
@@ -111,14 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // Versioni tradotte di ogni pagina (/it, /pl, ...)
-  const english = [...pages];
-  for (const lang of TRANSLATED_LOCALES) {
-    for (const p of english) {
-      const path = p.url.slice(BASE.length) || "/";
-      pages.push({ ...p, url: `${BASE}${localePath(path, lang)}`, priority: Math.max(0.5, (p.priority ?? 0.7) - 0.1) });
-    }
-  }
-
+  // Solo pagine in inglese: le traduzioni automatiche e gli elenchi "Updates"
+  // restano visibili ai lettori ma non vengono indicizzati (noindex).
   return pages;
 }

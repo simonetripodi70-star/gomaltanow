@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getPlaceCards, getPlacesByArea, placeHref, type PlaceCard } from "@/lib/places";
 import AdSlot from "@/components/AdSlot";
 import SideRail from "@/components/SideRail";
+import HubStory from "@/components/HubStory";
+import { HUB_STORIES } from "@/lib/hub-stories";
 
 export const metadata: Metadata = {
   title: "Best Beaches in Malta and Gozo | GoMaltaNow",
@@ -10,7 +12,6 @@ export const metadata: Metadata = {
     "The best beaches in Malta and Gozo: where they are, what they are like, the best months to go and whether there is parking.",
   alternates: {
     canonical: "/beaches",
-    languages: {"en": "/beaches", "it": "/it/beaches", "pl": "/pl/beaches", "fr": "/fr/beaches", "de": "/de/beaches", "es": "/es/beaches", "uk": "/uk/beaches", "x-default": "/beaches"},
   },
 };
 
@@ -164,6 +165,8 @@ export default async function BeachesPage() {
           </div>
         </div>
       </section>
+
+      <HubStory story={HUB_STORIES.beaches} tone="white" />
 
       <AdSlot placement="guide" />
 

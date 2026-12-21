@@ -14,7 +14,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 };
 
 // Tutte le pagine pubbliche sono tradotte, tranne queste.
-const NOT_TRANSLATED = [/^\/admin/, /^\/api/];
+const NOT_TRANSLATED = [/^\/admin/, /^\/api/, /^\/about/];
 
 export function isTranslatedPath(path: string) {
   return !NOT_TRANSLATED.some((r) => r.test(path));
@@ -33,6 +33,7 @@ export function languageAlternates(path: string) {
   return languages;
 }
 
+// Solo canonical: le traduzioni automatiche sono noindex, quindi niente hreflang.
 export function alternatesFor(path: string, lang: Locale | string = "en") {
-  return { canonical: localePath(path, lang), languages: languageAlternates(path) };
+  return { canonical: localePath(path, lang) };
 }

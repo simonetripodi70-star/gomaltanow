@@ -42,6 +42,8 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Traduzioni automatiche: utili ai lettori ma non indicizzate da Google */}
+        {lang !== "en" && <meta name="robots" content="noindex, follow" />}
         {/* Tema chiaro/scuro: applicato prima che la pagina compaia, senza lampi */}
         <script
           dangerouslySetInnerHTML={{
@@ -68,6 +70,13 @@ export default async function RootLayout({
             aria-label="Legal"
             className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 py-4 md:justify-end md:px-8"
           >
+            <Link
+              href="/about"
+              className="transition hover:text-white"
+            >
+              About
+            </Link>
+
             <Link
               href="/privacy"
               className="transition hover:text-white"

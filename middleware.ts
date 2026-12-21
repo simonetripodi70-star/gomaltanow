@@ -8,7 +8,10 @@ export function middleware(request: NextRequest) {
   if (locale) {
     const headers = new Headers(request.headers);
     headers.set("x-locale", locale);
-    return NextResponse.next({ request: { headers } });
+    const response = NextResponse.next({ request: { headers } });
+    // Traduzioni automatiche: visibili ai lettori ma non indicizzate da Google
+    response.headers.set("X-Robots-Tag", "noindex, follow");
+    return response;
   }
 
   const isDevelopment = process.env.NODE_ENV === "development";

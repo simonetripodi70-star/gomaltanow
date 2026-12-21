@@ -5,6 +5,8 @@ import { createClient } from "@supabase/supabase-js";
 import AdSlot from "@/components/AdSlot";
 import SideRail from "@/components/SideRail";
 import { alternatesFor } from "@/lib/i18n";
+import HubStory from "@/components/HubStory";
+import { HUB_STORIES } from "@/lib/hub-stories";
 
 export const metadata: Metadata = {
   title: "Valletta Guide: What to See in Malta's Capital | GoMaltaNow",
@@ -388,6 +390,8 @@ export default async function VallettaPage() {
           </div>
         </div>
       </section>
+
+      <HubStory story={HUB_STORIES.valletta} tone="white" />
 
       {vallettaArticles.length > 0 && (
         <section

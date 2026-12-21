@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import AdSlot from "@/components/AdSlot";
 import { hasAd } from "@/lib/ads";
 import { alternatesFor } from "@/lib/i18n";
+import { isThinArticle } from "@/lib/content-quality";
 
 export const dynamic = "force-dynamic";
 
@@ -194,6 +195,8 @@ export async function generateMetadata({
     title: `${article.title} | GoMaltaNow`,
     description: article.summary,
     alternates: alternatesFor(`/articles/${article.slug}`),
+    // Articoli troppo brevi: visibili ma non indicizzati
+    ...(isThinArticle(article) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

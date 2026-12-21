@@ -5,6 +5,8 @@ import { createClient } from "@supabase/supabase-js";
 import AdSlot from "@/components/AdSlot";
 import SideRail from "@/components/SideRail";
 import { alternatesFor } from "@/lib/i18n";
+import HubStory from "@/components/HubStory";
+import { HUB_STORIES } from "@/lib/hub-stories";
 
 export const metadata: Metadata = {
   title: "Mdina and Rabat Guide: Sights and Tips | GoMaltaNow",
@@ -389,6 +391,8 @@ export default async function MdinaRabatPage() {
           </div>
         </div>
       </section>
+
+      <HubStory story={HUB_STORIES.mdinaRabat} tone="white" />
 
       {articles.length > 0 && (
         <section
